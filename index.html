@@ -3,19 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- OGP / X（Twitter）カード設定 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EBiDAN メンバー解釈「Yes!って言うゲーム」">
+  <meta property="og:description" content="セリフとメンバーを選んで演技＆推理！結果をコピーしてXでシェアしよう。">
+  <meta property="og:url" content="https://あなたの公開URL/">
+  <meta property="og:image" content="https://あなたの公開URL/ogp.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EBiDAN メンバー解釈「Yes!って言うゲーム」">
+  <meta property="twitter:description" content="セリフとメンバーを選んで演技＆推理！結果をコピーしてXでシェアしよう。">
+  <meta name="twitter:image" content="https://あなたの公開URL/ogp.png">
+
+
   <title>EBiDAN メンバー解釈「Yes!って言うゲーム」</title>
   <style>
     :root {
-      --bg-color: #f2fbf7;
+      --bg-color: #f4fbf8;
       --card-bg: #ffffff;
       --card-sub: #e6f6ef;
-      --accent: #10b981;
-      --accent-pink: #0ea5e9;
+      --card-lav: #f3efff;       /* 薄いラベンダー背景 */
+      --accent: #10b981;         /* メイン：爽やかグリーン */
+      --accent-sub: #8b5cf6;     /* サブ：ラベンダー */
+      --accent-sub-light: #a78bfa;
       --success: #059669;
       --danger: #f43f5e;
-      --text-main: #133129;
-      --text-muted: #557a70;
+      --text-main: #182b27;
+      --text-muted: #5a726d;
       --border: rgba(16, 185, 129, 0.2);
+      --border-lav: rgba(139, 92, 246, 0.28);
     }
 
     * {
@@ -25,8 +42,11 @@
     body {
       font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
       background-color: var(--bg-color);
-      background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1.2px, transparent 1.2px);
-      background-size: 22px 22px;
+      background-image:
+        radial-gradient(rgba(16, 185, 129, 0.14) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(167, 139, 250, 0.16) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
       color: var(--text-main);
       margin: 0;
       padding: 16px;
@@ -45,7 +65,7 @@
       text-align: center;
       font-size: 1.35rem;
       margin: 6px 0 4px;
-      background: linear-gradient(90deg, #059669, #0ea5e9);
+      background: linear-gradient(90deg, #059669, #8b5cf6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -99,20 +119,20 @@
       flex-shrink: 0;
       padding: 0 14px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background-color: var(--card-sub);
-      color: var(--text-main);
+      border: 1px solid var(--border-lav);
+      background-color: var(--card-lav);
+      color: var(--accent-sub);
       font-size: 0.88rem;
       font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
     }
     .random-btn:hover {
-      background-color: var(--accent);
+      background-color: var(--accent-sub-light);
       color: #ffffff;
-      border-color: var(--accent);
+      border-color: var(--accent-sub-light);
       transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.22);
+      box-shadow: 0 6px 14px rgba(139, 92, 246, 0.22);
     }
     .random-btn:active .dice-icon {
       display: inline-block;
@@ -129,12 +149,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background-color: var(--card-sub);
-      border: 1px solid var(--border);
+      background-color: var(--card-lav);
+      border: 1px solid var(--border-lav);
       padding: 10px 14px;
       border-radius: 12px;
       margin-bottom: 12px;
     }
+
     .cb-label {
       display: inline-flex;
       align-items: center;
@@ -145,7 +166,7 @@
       width: 17px;
       height: 17px;
       margin-right: 8px;
-      accent-color: var(--accent);
+      accent-color: var(--accent-sub);
       cursor: pointer;
     }
     .group-list {
@@ -182,7 +203,7 @@
     .group-left {
       font-weight: bold;
       font-size: 0.85rem;
-      color: var(--success);
+      color: var(--accent-sub);
       margin-bottom: 6px;
     }
     .group-right {
@@ -255,12 +276,15 @@
       font-size: 1rem;
       font-weight: bold;
       cursor: pointer;
-      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      background: linear-gradient(135deg, #8b5cf6, #a78bfa);
       color: #ffffff;
       margin-top: 12px;
     }
-    button.primary:hover,
     button.pink-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(139, 92, 246, 0.26);
+    }
+    button.primary:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 18px rgba(16, 185, 129, 0.25);
     }
@@ -293,11 +317,11 @@
     /* ゲーム進行画面 */
     .dialogue-banner {
       text-align: center;
-      background-color: var(--card-sub);
+      background-color: var(--card-lav);
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 16px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-lav);
     }
     .dialogue-label {
       font-size: 0.78rem;
@@ -306,13 +330,13 @@
     .dialogue-text {
       font-size: 2rem;
       font-weight: 900;
-      color: var(--success);
+      color: var(--accent-sub);
       margin-top: 4px;
       word-break: break-all;
     }
     .secret-box {
-      background-color: var(--card-sub);
-      border: 2px dashed var(--accent);
+      background-color: var(--card-lav);
+      border: 2px dashed var(--accent-sub-light);
       border-radius: 14px;
       padding: 24px 16px;
       text-align: center;
@@ -441,7 +465,7 @@
     <div class="card">
       <div class="section-title">
         <span>2. 出題対象メンバーを選択</span>
-        <span id="selectedCountText" style="color: var(--success);">選択中: 59人</span>
+        <span id="selectedCountText" style="color: var(--accent-sub);">選択中: 67人</span>
       </div>
 
       <!-- すべて選択バー -->
@@ -480,12 +504,12 @@
 
     <div id="secretBox" class="secret-box" onclick="toggleActorSecret()">
       <div id="secretHiddenState">
-        <div style="font-size: 1.1rem; font-weight: bold; color: var(--success);">タップしてメンバーを表示</div>
+        <div style="font-size: 1.1rem; font-weight: bold; color: var(--accent-sub);">タップしてメンバーを表示</div>
         <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">（もう一度タップで隠せます）</div>
       </div>
       <div id="secretVisibleState" class="hidden">
         <div style="font-size: 0.8rem; color: var(--text-muted);">あなたが演じるメンバーは…</div>
-        <div id="targetMemberName" style="font-size: 1.6rem; font-weight: 900; color: var(--success); margin: 6px 0 2px;"></div>
+        <div id="targetMemberName" style="font-size: 1.6rem; font-weight: 900; color: var(--accent-sub); margin: 6px 0 2px;"></div>
         <div id="targetMemberGroup" style="font-size: 0.85rem; color: var(--text-main);"></div>
       </div>
     </div>
@@ -518,7 +542,7 @@
 
     <div class="result-detail">
       <div style="font-size: 0.8rem; color: var(--text-muted);">正解のメンバー</div>
-      <div id="correctMemberDisplay" style="font-size: 1.5rem; font-weight: 900; color: var(--success); margin: 4px 0;"></div>
+      <div id="correctMemberDisplay" style="font-size: 1.5rem; font-weight: 900; color: var(--accent-sub); margin: 4px 0;"></div>
       <div id="correctGroupDisplay" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;"></div>
 
       <div style="border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.85rem;">
@@ -565,7 +589,7 @@
     "えぐいッス ワオワオ"
   ];
 
-  // EBiDANメンバーデータ（ID 1〜59 連番）
+  // EBiDANメンバーデータ（ID 1〜67 連番）
   const membersData = [
     // 超特急
     { id: 1, group: "超特急", name: "カイ" },
